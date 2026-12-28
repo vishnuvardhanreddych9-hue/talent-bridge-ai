@@ -8,12 +8,13 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 @router.post("/register", response_model=schemas.UserOut, status_code=201)
 def register(payload: schemas.UserRegister, db: Session = Depends(get_db)):
-    existing = db.query(models.User).filter(models.User.email == payload.email).first()
+    email = str(payload.email).strip().lower()
+    existing = db.query(models.User).filter(models.User.email == email).first()
     if existing:
         raise HTTPException(status_code=400, detail="Email already registered")
     user = models.User(
-        full_name=payload.full_name,
-        email=payload.email,
+        full_name=payload.full_name.strip(),
+        email=email,
         hashed_password=auth_utils.hash_password(payload.password),
         bio=payload.bio,
         location=payload.location,
@@ -26,7 +27,8 @@ def register(payload: schemas.UserRegister, db: Session = Depends(get_db)):
 
 @router.post("/login", response_model=schemas.Token)
 def login(payload: schemas.UserLogin, db: Session = Depends(get_db)):
-    user = db.query(models.User).filter(models.User.email == payload.email).first()
+    email = str(payload.email).strip().lower()
+    user = db.query(models.User).filter(models.User.email == email).first()
     if not user or not auth_utils.verify_password(payload.password, user.hashed_password):
         raise HTTPException(status_code=401, detail="Incorrect email or password")
     token = auth_utils.create_access_token({"sub": str(user.id)})

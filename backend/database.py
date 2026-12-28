@@ -3,7 +3,8 @@ from sqlalchemy.orm import sessionmaker, DeclarativeBase
 import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{os.path.join(BASE_DIR, 'skillbridge.db')}")
+default_db_dir = "/tmp" if os.getenv("VERCEL") else BASE_DIR
+DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{os.path.join(default_db_dir, 'skillbridge.db')}")
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 

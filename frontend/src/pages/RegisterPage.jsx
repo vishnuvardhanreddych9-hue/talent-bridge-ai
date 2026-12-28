@@ -24,7 +24,11 @@ export default function RegisterPage() {
       toast.success('Account created! Welcome to SkillBridge AI 🎉')
       navigate('/skills')
     } catch (err) {
-      toast.error(err.response?.data?.detail || 'Registration failed')
+      const detail = err.response?.data?.detail
+      const msg = Array.isArray(detail)
+        ? detail.map(d => d.msg).join(', ')
+        : detail || (err.response ? `Registration failed (${err.response.status})` : 'Network error: could not reach API')
+      toast.error(msg)
     } finally {
       setLoading(false)
     }

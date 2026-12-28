@@ -18,7 +18,11 @@ export default function LoginPage() {
       toast.success('Welcome back!')
       navigate('/dashboard')
     } catch (err) {
-      toast.error(err.response?.data?.detail || 'Login failed')
+      const detail = err.response?.data?.detail
+      const msg = Array.isArray(detail)
+        ? detail.map(d => d.msg).join(', ')
+        : detail || (err.response ? `Login failed (${err.response.status})` : 'Network error: could not reach API')
+      toast.error(msg)
     } finally {
       setLoading(false)
     }
