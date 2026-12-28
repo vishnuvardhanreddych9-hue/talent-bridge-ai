@@ -1,6 +1,6 @@
 {
   "framework": "vite",
-  "installCommand": "echo ROOT_VERCEL_JSON PWD=$(pwd) && ls -la && npm ci",
+  "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
