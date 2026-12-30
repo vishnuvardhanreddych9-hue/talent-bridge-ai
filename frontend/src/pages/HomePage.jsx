@@ -67,7 +67,7 @@ export default function HomePage() {
             <span className="text-blue-200">Grow Together.</span>
           </h1>
           <p className="text-xl text-blue-100 max-w-2xl mx-auto mb-10">
-            SkillBridge AI connects people who need help with skilled volunteers in their community.
+            TalentBridge AI connects people who need help with skilled volunteers in their community.
             Every contribution builds real-world impact — no tokens, no currency, just genuine community service.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -146,9 +146,9 @@ export default function HomePage() {
             <div className="w-7 h-7 bg-blue-600 rounded-lg flex items-center justify-center">
               <UserGroupIcon className="w-4 h-4 text-white" />
             </div>
-            <span className="font-bold text-white">SkillBridge AI</span>
+            <span className="font-bold text-white">TalentBridge AI</span>
           </div>
-          <p className="text-sm">© {new Date().getFullYear()} SkillBridge AI. Community Impact Edition.</p>
+          <p className="text-sm">© {new Date().getFullYear()} TalentBridge AI. Community Impact Edition.</p>
           <p className="text-xs mt-2 text-gray-600">No tokens. No credits. Just genuine community service.</p>
         </div>
       </footer>

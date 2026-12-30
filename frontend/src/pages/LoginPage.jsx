@@ -36,7 +36,7 @@ export default function LoginPage() {
             <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
               <UserGroupIcon className="w-6 h-6 text-white" />
             </div>
-            <span className="font-bold text-2xl text-gray-900">SkillBridge <span className="text-blue-600">AI</span></span>
+            <span className="font-bold text-2xl text-gray-900">TalentBridge <span className="text-blue-600">AI</span></span>
           </Link>
           <h1 className="text-2xl font-bold text-gray-900">Welcome back</h1>
           <p className="text-gray-500 text-sm mt-1">Sign in to continue your community journey</p>

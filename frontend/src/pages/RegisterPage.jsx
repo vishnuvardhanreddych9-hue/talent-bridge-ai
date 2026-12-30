@@ -21,7 +21,7 @@ export default function RegisterPage() {
     setLoading(true)
     try {
       await register(form)
-      toast.success('Account created! Welcome to SkillBridge AI 🎉')
+      toast.success('Account created! Welcome to TalentBridge AI 🎉')
       navigate('/skills')
     } catch (err) {
       const detail = err.response?.data?.detail
@@ -42,7 +42,7 @@ export default function RegisterPage() {
             <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
               <UserGroupIcon className="w-6 h-6 text-white" />
             </div>
-            <span className="font-bold text-2xl text-gray-900">SkillBridge <span className="text-blue-600">AI</span></span>
+            <span className="font-bold text-2xl text-gray-900">TalentBridge <span className="text-blue-600">AI</span></span>
           </Link>
           <h1 className="text-2xl font-bold text-gray-900">Join the community</h1>
           <p className="text-gray-500 text-sm mt-1">Create your free account and start making an impact</p>

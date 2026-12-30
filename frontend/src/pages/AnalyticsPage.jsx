@@ -34,7 +34,7 @@ export default function AnalyticsPage() {
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-gray-900">Community Needs Dashboard</h1>
           <p className="text-gray-500 mt-1 text-sm">
-            Real-time analytics from the SkillBridge AI database — no fabricated numbers
+            Real-time analytics from the TalentBridge AI database — no fabricated numbers
           </p>
         </div>
 
