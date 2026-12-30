@@ -8,6 +8,9 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    const handleUnauthorized = () => setUser(null)
+    window.addEventListener('auth:unauthorized', handleUnauthorized)
+
     const token = localStorage.getItem('sb_token')
     if (token) {
       authAPI.me()
@@ -17,6 +20,8 @@ export function AuthProvider({ children }) {
     } else {
       setLoading(false)
     }
+
+    return () => window.removeEventListener('auth:unauthorized', handleUnauthorized)
   }, [])
 
   const login = async (email, password) => {

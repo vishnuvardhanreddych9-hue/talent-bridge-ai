@@ -8,7 +8,7 @@ DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{os.path.join(default_db_di
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
-engine_kwargs = {}
+engine_kwargs = {"pool_pre_ping": True}
 if DATABASE_URL.startswith("sqlite"):
     engine_kwargs["connect_args"] = {"check_same_thread": False}
 

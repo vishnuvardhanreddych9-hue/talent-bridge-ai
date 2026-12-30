@@ -14,15 +14,17 @@ api.interceptors.request.use((config) => {
   return config
 })
 
-// Redirect on 401
+// Clear session on 401 without forcing a hard full-page reload
 api.interceptors.response.use(
   (res) => res,
   (error) => {
-    if (error.response?.status === 401) {
+    const status = error.response?.status
+    const url = error.config?.url || ''
+    const isAuthAttempt = url.includes('/auth/login') || url.includes('/auth/register')
+
+    if (status === 401 && !isAuthAttempt) {
       localStorage.removeItem('sb_token')
-      if (window.location.pathname !== '/login') {
-        window.location.href = '/login'
-      }
+      window.dispatchEvent(new Event('auth:unauthorized'))
     }
     return Promise.reject(error)
   }
